@@ -16,3 +16,8 @@ Temperature: 60 F
 Short Forecast: Slight Chance Showers And Thunderstorms
 The Weather is: Moderate
 ```
+
+## Run Project
+```
+go run cmd/main.go
+```
