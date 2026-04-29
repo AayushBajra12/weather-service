@@ -27,7 +27,6 @@ func (w *Weather) GetMetadataURL(latitude, longitude float64) (*models.MetadataR
 
 	url := fmt.Sprintf(weatherBaseURL+"points/%f,%f", latitude, longitude)
 
-	// make the API call
 	resp, err := w.http.Get(url)
 	if err != nil {
 		fmt.Println("error while making the API call: ", err)
@@ -49,11 +48,10 @@ func (w *Weather) GetMetadataURL(latitude, longitude float64) (*models.MetadataR
 
 func (w *Weather) GetForecast(pathParams models.ForeCastPathParams) (*models.ForecastResponse, error) {
 
-	//Construct the URL to get forecast for given latitude and longitude
+	//Construct the URL to get forecast
 	weatherBaseURL := constants.WeatherAPIURL
 	url := fmt.Sprintf(weatherBaseURL+"gridpoints/%s/%d,%d/forecast", pathParams.Wfo, pathParams.X, pathParams.Y)
 
-	// make the API call
 	resp, err := w.http.Get(url)
 	if err != nil {
 		fmt.Println("error while making the API call: ", err)
